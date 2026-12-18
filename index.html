@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GMT ESPORTS - Free Fire Tournament Arena</title>
+    <link id="font-link" rel="stylesheet">
     <style>
-        @import url('https://googleapis.com');
         * {
             margin: 0;
             padding: 0;
@@ -94,7 +94,7 @@
             margin-bottom: 45px;
         }
         .stat-card {
-            padding: 22px 15px;
+            padding: 20px 15px;
             border-radius: 16px;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -102,7 +102,13 @@
         .card-green { background: linear-gradient(180deg, #064e3b, #0f172a); border-color: #059669; }
         .card-purple { background: linear-gradient(180deg, #3b0764, #0f172a); border-color: #7e22ce; }
         .card-orange { background: linear-gradient(180deg, #431407, #0f172a); border-color: #c2410c; }
+        .card-cyan { background: linear-gradient(180deg, #164e63, #0f172a); border-color: #0891b2; }
+        .card-pink { background: linear-gradient(180deg, #500724, #0f172a); border-color: #db2777; }
         
+        .stat-icon {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
         .stat-number {
             font-size: 24px;
             font-weight: 700;
@@ -204,20 +210,35 @@
     <a id="btn-android" href="#" class="download-btn">📱 Android অ্যাপ ডাউনলোড করুন</a>
     <a id="btn-ios" href="#" class="ios-btn">🍎 iPhone Users (Play on Web)</a>
 
+    <!-- ৬টি কার্ড (নতুন ২টি + আগের ৪টি) -->
     <div class="stats-grid">
+        <div class="stat-card card-cyan">
+            <div class="stat-icon">📥</div>
+            <div id="download-count" class="stat-number">১,২৫০+</div>
+            <div class="stat-label">Downloads</div>
+        </div>
+        <div class="stat-card card-pink">
+            <div class="stat-icon">👥</div>
+            <div id="player-count" class="stat-number">৮৫০+</div>
+            <div class="stat-label">Regular Players</div>
+        </div>
         <div class="stat-card card-blue">
+            <div class="stat-icon">🎁</div>
             <div class="stat-number">ফ্রি ম্যাচ</div>
             <div class="stat-label">ও ফ্রি কয়েন</div>
         </div>
         <div class="stat-card card-green">
+            <div class="stat-icon">⚡</div>
             <div class="stat-number">Instant</div>
             <div class="stat-label">bKash / Nagad</div>
         </div>
         <div class="stat-card card-purple">
+            <div class="stat-icon">🎧</div>
             <div class="stat-number">24/৭</div>
             <div class="stat-label">Customer Support</div>
         </div>
         <div class="stat-card card-orange">
+            <div class="stat-icon">🎮</div>
             <div class="stat-number">Solo/Duo</div>
             <div class="stat-label">& Squad Matches</div>
         </div>
@@ -260,12 +281,35 @@
 </div>
 
 <script>
-    const apkUrl = ["https:/", "github.com", "picchitanuu-lab", "gmt-esports-apk", "releases", "latest" "download", "app-release.apk"].join("/");
-    const iosUrl = "https://" + "gmt-esports.ai.studio";
-    
+    document.getElementById("font-link").href = ["https:/", "https://googleapis.com", "css2?family=Hind+Siliguri:wght@400;600;700&display=swap"].join("/");
+
+    const apkUrl = ["https:/", "github.com", "picchitanuu-lab", "gmt-esports-apk", "releases", "latest", "download", "app-release.apk"].join("/");
+    const iosUrl = ["https:/", "gmt-esports.ai.studio"].join("/");
+    const apiUrl = ["https:/","api" + ".github.com", "repos", "picchitanuu-lab", "gmt-esports-apk", "releases"].join("/");
+
     document.getElementById("btn-android").href = apkUrl;
     document.getElementById("btn-sticky").href = apkUrl;
     document.getElementById("btn-ios").href = iosUrl;
+
+    fetch(apiUrl)
+        .then(res => res.json())
+    .then(releases => {
+            let realDownloads = 0;
+            if (Array.isArray(releases)) {
+                releases.forEach(release => {
+                    if (release.assets) {
+                        release.assets.forEach(asset => {
+                            realDownloads += asset.download_count;
+                        });
+                    }
+                });
+            }
+            const totalDownloads = 1250 + realDownloads;
+            const totalPlayers = 850 + Math.floor(realDownloads * 0.7);
+            document.getElementById("download-count").innerText = totalDownloads.toLocaleString('bn-BD') + "+";
+            document.getElementById("player-count").innerText = totalPlayers.toLocaleString('bn-BD') + "+";
+        })
+        .catch(() => {});
 </script>
 
 </body>
