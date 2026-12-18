@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMT ESPORTS - Free Fire Tournament Arena</title>
+    <style>
+        @import url('https://googleapis.com');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background-color: #0b1120;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 15px 75px;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .logo-box {
+            width: 110px;
+            height: 110px;
+            margin: 20px auto;
+            background: linear-gradient(145deg, #1e3a8a, #3b82f6);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+            border: 2px solid #60a5fa;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .tagline {
+            color: #cbd5e1;
+            font-size: 16px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+        .download-btn {
+            display: inline-block;
+            width: 100%;
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            color: #fff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 16px 24px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.5);
+            border: 1px solid #60a5fa;
+            transition: transform 0.2s;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .ios-btn {
+            display: inline-block;
+            width: 100%;
+            background: #1e293b;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid #475569;
+            margin-bottom: 35px;
+            cursor: pointer;
+        }
+        .download-btn:active, .ios-btn:active {
+            transform: scale(0.97);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 45px;
+        }
+        .stat-card {
+            padding: 22px 15px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-blue { background: linear-gradient(180deg, #172554, #0f172a); border-color: #1d4ed8; }
+        .card-green { background: linear-gradient(180deg, #064e3b, #0f172a); border-color: #059669; }
+        .card-purple { background: linear-gradient(180deg, #3b0764, #0f172a); border-color: #7e22ce; }
+        .card-orange { background: linear-gradient(180deg, #431407, #0f172a); border-color: #c2410c; }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        .badge {
+            display: inline-block;
+            background: #1e293b;
+            color: #60a5fa;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            border: 1px solid #334155;
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        .step-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+        }
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            background: #3b82f6;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+        .step-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .step-desc {
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        .warning-box {
+            background: #ffffff;
+            color: #1e293b;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .warning-box strong { color: #dc2626; }
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0f172a;
+            border-top: 1px solid #1e293b;
+            padding: 12px 15px;
+            z-index: 100;
+        }
+        .sticky-btn {
+            display: block;
+            max-width: 450px;
+            margin: 0 auto;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-box">GMT<br>ESPORTS</div>
+
+    <p class="subtitle">বাংলাদেশের</p>
+    <h1>#১ গেমিং প্ল্যাটফর্ম</h1>
+    <p class="tagline">খেলুন &bull; জিতুন &bull; উপভোগ করুন</p>
+
+    <a id="btn-android" href="#" class="download-btn">📱 Android অ্যাপ ডাউনলোড করুন</a>
+    <a id="btn-ios" href="#" class="ios-btn">🍎 iPhone Users (Play on Web)</a>
+
+    <div class="stats-grid">
+        <div class="stat-card card-blue">
+            <div class="stat-number">ফ্রি ম্যাচ</div>
+            <div class="stat-label">ও ফ্রি কয়েন</div>
+        </div>
+        <div class="stat-card card-green">
+            <div class="stat-number">Instant</div>
+            <div class="stat-label">bKash / Nagad</div>
+        </div>
+        <div class="stat-card card-purple">
+            <div class="stat-number">24/৭</div>
+            <div class="stat-label">Customer Support</div>
+        </div>
+        <div class="stat-card card-orange">
+            <div class="stat-number">Solo/Duo</div>
+            <div class="stat-label">& Squad Matches</div>
+        </div>
+    </div>
+
+    <span class="badge">Get Started</span>
+    <h2 class="section-title">কিভাবে শুরু করবেন?</h2>
+
+    <div class="step-card">
+        <div class="step-circle">1</div>
+        <div class="step-title">Step 1</div>
+        <p class="step-desc">উপরের <strong>"Android অ্যাপ ডাউনলোড করুন"</strong> বাটনে ক্লিক করে Free Fire টুর্নামেন্ট অ্যাপটি ডাউনলোড শুরু করুন।</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-circle">2</div>
+        <div class="step-title">Step 2</div>
+        <p class="step-desc">ব্রাউজারে পপ-আপ আসলে <strong>"Download anyway"</strong> বাটনে ক্লিক করুন।</p>
+        <div class="warning-box">
+            <strong>⚠️ File might be harmful</strong><br>
+            Do you want to download app-release.apk anyway? &rarr; <strong>Download anyway</strong>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <div class="step-circle">3</div>
+        <div class="step-title">Step 3</div>
+        <p class="step-desc">ফোনের সেটিংস থেকে <strong>"Allow from this source"</strong> পারমিশনটি অন করে দিন।</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-circle">4</div>
+        <div class="step-title">Step 4</div>
+        <p class="step-desc">অ্যাপটি <strong>Install</strong> করুন এবং রেজিস্ট্রেশন করে টুর্নামেন্ট খেলা শুরু করুন!</p>
+    </div>
+</div>
+
+<div class="sticky-footer">
+    <a id="btn-sticky" href="#" class="sticky-btn">⬇ Download App (Android)</a>
+</div>
+
+<script>
+    const apkUrl = ["https:/", "github.com", "picchitanuu-lab", "gmt-esports-apk", "releases", "download", "v1.0", "app-release.apk"].join("/");
+    const iosUrl = "https://" + "gmt-esports.ai.studio";
+    
+    document.getElementById("btn-android").href = apkUrl;
+    document.getElementById("btn-sticky").href = apkUrl;
+    document.getElementById("btn-ios").href = iosUrl;
+</script>
+
+</body>
+</html>
